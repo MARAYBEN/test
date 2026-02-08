@@ -15,7 +15,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static('frontend'));
+app.use(express.static(__dirname));
 app.use('/uploads', express.static('uploads'));
 
 // Create uploads directory
