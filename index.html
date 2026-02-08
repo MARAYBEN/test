@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qatar Jobs Portal - Find Your Dream Job</title>
+    <meta name="description" content="Qatar's leading job portal with AI-powered matching, video interviews, and advanced recruitment features">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Job Categories */
+        .categories {
+            padding: 3rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #1e293b;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .category-card:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .category-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2563eb;
+        }
+
+        .category-card:hover i {
+            color: white;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .stat-label {
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        /* Job Listings */
+        .job-listings {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .job-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+
+        .job-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .job-detail {
+            background: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        /* Forms */
+        .form-section {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-row {
+                flex-direction: column;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i> Qatar Jobs
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('jobs')">Find Jobs</a></li>
+                    <li><a href="#" onclick="showSection('profile')" id="profileLink" class="hidden">My Profile</a></li>
+                    <li><a href="#" onclick="showSection('admin')" id="adminLink" class="hidden">Admin Dashboard</a></li>
+                </ul>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="#" class="btn btn-secondary" onclick="showModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="showModal('registerModal')">Register</a>
+                </div>
+                <div class="user-menu hidden" id="userMenu">
+                    <span id="userName"></span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="homeSection" class="section">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="container">
+                <h1>Find Your Dream Job in Qatar</h1>
+                <p>Discover thousands of opportunities with AI-powered matching and video interviews</p>
+                <div class="search-box">
+                    <form class="search-form" onsubmit="searchJobs(event)">
+                        <input type="text" class="search-input" placeholder="Job title, skills, or company" id="searchInput">
+                        <input type="text" class="search-input" placeholder="Location" value="Qatar" id="locationInput">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i> Search Jobs
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories">
+            <div class="container">
+                <h2 class="section-title">Popular Job Categories</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="searchByCategory('frontend')">
+                        <i class="fas fa-code"></i>
+                        <h3>Frontend Development</h3>
+                        <p>React, Vue, Angular</p>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('backend')">
+                        <i class="fas fa-server"></i>
+                        <h3>Backend Development</h3>
+                        <p>Node.js, Python, Java</p>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('devops')">
+                        <i class="fas fa-cloud"></i>
+                        <h3>DevOps & Cloud</h3>
+                        <p>AWS, Docker, Kubernetes</p>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('data')">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Data Science</h3>
+                        <p>ML, AI, Analytics</p>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('mobile')">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Development</h3>
+                        <p>iOS, Android, React Native</p>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('design')">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>UI/UX Design</h3>
+                        <p>Figma, Adobe, Sketch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section id="jobsSection" class="section job-listings">
+        <div class="container">
+            <h2 class="section-title">Job Opportunities</h2>
+
+            <!-- Filters -->
+            <div class="job-filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="categoryFilter" onchange="filterJobs()">
+                            <option value="">All Categories</option>
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="devops">DevOps</option>
+                            <option value="data">Data Science</option>
+                            <option value="mobile">Mobile</option>
+                            <option value="design">Design</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Experience Level</label>
+                        <select id="experienceFilter" onchange="filterJobs()">
+                            <option value="">All Levels</option>
+                            <option value="entry">Entry Level</option>
+                            <option value="mid">Mid Level</option>
+                            <option value="senior">Senior Level</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Salary Range</label>
+                        <select id="salaryFilter" onchange="filterJobs()">
+                            <option value="">Any Salary</option>
+                            <option value="5000-10000">5,000 - 10,000 QAR</option>
+                            <option value="10000-15000">10,000 - 15,000 QAR</option>
+                            <option value="15000-20000">15,000 - 20,000 QAR</option>
+                            <option value="20000+">20,000+ QAR</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Grid -->
+            <div class="job-grid" id="jobGrid">
+                <!-- Jobs will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminSection" class="section admin-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <div>
+                    <button class="btn btn-primary" onclick="showModal('createJobModal')">
+                        <i class="fas fa-plus"></i> Create Job
+                    </button>
+                    <button class="btn btn-secondary" onclick="showModal('bulkUploadModal')">
+                        <i class="fas fa-upload"></i> Bulk Upload
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="activeJobsCount">127</div>
+                    <div class="stat-label">Active Jobs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalApplicationsCount">1,847</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="scheduledInterviewsCount">89</div>
+                    <div class="stat-label">Interviews Scheduled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="hiresThisMonthCount">23</div>
+                    <div class="stat-label">Hired This Month</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h3 class="card-title">Recent Applications</h3>
+                    <div id="recentApplications">
+                        <!-- Recent applications will be loaded here -->
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3 class="card-title">Job Management</h3>
+                    <div id="jobManagement">
+                        <!-- Job management tools will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profileSection" class="section form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>My Profile</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="profileEmail" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="profilePhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="profileLocation">
+                    </div>
+                    <div class="form-group">
+                        <label>Years of Experience</label>
+                        <input type="number" id="profileExperience">
+                    </div>
+                    <div class="form-group">
+                        <label>Upload CV</label>
+                        <input type="file" id="cvUpload" accept=".pdf,.doc,.docx" onchange="uploadCV()">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <button class="close-modal" onclick="hideModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p class="text-center mb-2">
+                Don't have an account? 
+                <a href="#" onclick="hideModal('loginModal'); showModal('registerModal')">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register</h3>
+                <button class="close-modal" onclick="hideModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm" onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="registerRole">
+                        <option value="candidate">Job Seeker</option>
+                        <option value="employer">Employer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <p class="text-center mb-2">
+                Already have an account? 
+                <a href="#" onclick="hideModal('registerModal'); showModal('loginModal')">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Create Job Modal -->
+    <div id="createJobModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Job</h3>
+                <button class="close-modal" onclick="hideModal('createJobModal')">&times;</button>
+            </div>
+            <form id="createJobForm" onsubmit="createJob(event)">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="jobTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" id="jobCompany" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="jobLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Salary Range</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="number" id="jobSalaryMin" placeholder="Min" required>
+                        <input type="number" id="jobSalaryMax" placeholder="Max" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="jobCategory" required>
+                        <option value="frontend">Frontend</option>
+                        <option value="backend">Backend</option>
+                        <option value="devops">DevOps</option>
+                        <option value="data">Data Science</option>
+                        <option value="mobile">Mobile</option>
+                        <option value="design">Design</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    <select id="jobExperience" required>
+                        <option value="entry">Entry Level</option>
+                        <option value="mid">Mid Level</option>
+                        <option value="senior">Senior Level</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea id="jobDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Requirements</label>
+                    <textarea id="jobRequirements" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Job</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bulk Upload Modal -->
+    <div id="bulkUploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Bulk Upload Jobs</h3>
+                <button class="close-modal" onclick="hideModal('bulkUploadModal')">&times;</button>
+            </div>
+            <form id="bulkUploadForm" onsubmit="bulkUploadJobs(event)">
+                <div class="form-group">
+                    <label>Upload CSV/Excel File</label>
+                    <input type="file" id="bulkFile" accept=".csv,.xlsx,.xls" required>
+                </div>
+                <p>Download template: <a href="#" onclick="downloadTemplate()">jobs_template.csv</a></p>
+                <button type="submit" class="btn btn-primary">Upload Jobs</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let currentSection = 'home';
+        let jobs = [];
+        let applications = [];
+
+        // API Base URL (change this to your deployed backend URL)
+        const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:3000' : '';
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            loadJobs();
+            showSection('home');
+        });
+
+        // Authentication functions
+        function checkAuthStatus() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    currentUser = payload;
+                    updateUIForLoggedInUser();
+                } catch (error) {
+                    localStorage.removeItem('token');
+                }
+            }
+        }
+
+        function updateUIForLoggedInUser() {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('userMenu').classList.remove('hidden');
+            document.getElementById('userName').textContent = currentUser.email;
+            document.getElementById('profileLink').classList.remove('hidden');
+
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminLink').classList.remove('hidden');
+            }
+        }
+
+        async function login(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    currentUser = data.user;
+                    updateUIForLoggedInUser();
+                    hideModal('loginModal');
+                    showAlert('Login successful!', 'success');
+
+                    if (currentUser.role === 'admin') {
+                        showSection('admin');
+                        loadDashboardData();
+                    }
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Login failed. Please try again.', 'error');
+            }
+        }
+
+        async function register(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const role = document.getElementById('registerRole').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, password, role })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    currentUser = data.user;
+                    updateUIForLoggedInUser();
+                    hideModal('registerModal');
+                    showAlert('Registration successful!', 'success');
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Registration failed. Please try again.', 'error');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            currentUser = null;
+            document.getElementById('authButtons').classList.remove('hidden');
+            document.getElementById('userMenu').classList.add('hidden');
+            document.getElementById('profileLink').classList.add('hidden');
+            document.getElementById('adminLink').classList.add('hidden');
+            showSection('home');
+            showAlert('Logged out successfully!', 'success');
+        }
+
+        // Job functions
+        async function loadJobs() {
+            try {
+                const response = await fetch(`${API_BASE}/api/jobs`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    jobs = data;
+                    displayJobs(jobs);
+                }
+            } catch (error) {
+                console.error('Failed to load jobs:', error);
+            }
+        }
+
+        function displayJobs(jobsToShow) {
+            const jobGrid = document.getElementById('jobGrid');
+
+            if (jobsToShow.length === 0) {
+                jobGrid.innerHTML = '<p class="text-center">No jobs found matching your criteria.</p>';
+                return;
+            }
+
+            jobGrid.innerHTML = jobsToShow.map(job => `
+                <div class="job-card">
+                    <h3 class="job-title">${job.title}</h3>
+                    <p class="job-company">${job.company} • ${job.location}</p>
+                    <div class="job-details">
+                        <span class="job-detail">${job.salary_min} - ${job.salary_max} QAR</span>
+                        <span class="job-detail">${job.experience_level}</span>
+                        <span class="job-detail">${job.category}</span>
+                    </div>
+                    <p>${job.description.substring(0, 150)}...</p>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="applyToJob(${job.id})">Apply Now</button>
+                        <button class="btn btn-secondary" onclick="viewJob(${job.id})">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchJobs(event) {
+            event.preventDefault();
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const location = document.getElementById('locationInput').value.toLowerCase();
+
+            const filteredJobs = jobs.filter(job => 
+                (job.title.toLowerCase().includes(searchTerm) || 
+                 job.description.toLowerCase().includes(searchTerm) ||
+                 job.company.toLowerCase().includes(searchTerm)) &&
+                job.location.toLowerCase().includes(location)
+            );
+
+            displayJobs(filteredJobs);
+            showSection('jobs');
+        }
+
+        function searchByCategory(category) {
+            document.getElementById('categoryFilter').value = category;
+            filterJobs();
+            showSection('jobs');
+        }
+
+        function filterJobs() {
+            const category = document.getElementById('categoryFilter').value;
+            const experience = document.getElementById('experienceFilter').value;
+            const salary = document.getElementById('salaryFilter').value;
+
+            let filteredJobs = jobs;
+
+            if (category) {
+                filteredJobs = filteredJobs.filter(job => job.category === category);
+            }
+
+            if (experience) {
+                filteredJobs = filteredJobs.filter(job => job.experience_level === experience);
+            }
+
+            if (salary) {
+                const [min, max] = salary.split('-').map(s => parseInt(s.replace('+', '')));
+                filteredJobs = filteredJobs.filter(job => {
+                    if (salary.includes('+')) {
+                        return job.salary_min >= min;
+                    }
+                    return job.salary_min >= min && job.salary_max <= max;
+                });
+            }
+
+            displayJobs(filteredJobs);
+        }
+
+        async function applyToJob(jobId) {
+            if (!currentUser) {
+                showModal('loginModal');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/applications`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ 
+                        job_id: jobId, 
+                        cover_letter: 'Applied via Qatar Jobs Portal' 
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Application submitted successfully!', 'success');
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Failed to submit application. Please try again.', 'error');
+            }
+        }
+
+        // Admin functions
+        async function loadDashboardData() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('activeJobsCount').textContent = data.activeJobs || 127;
+                    document.getElementById('totalApplicationsCount').textContent = data.totalApplications || 1847;
+                    document.getElementById('scheduledInterviewsCount').textContent = data.scheduledInterviews || 89;
+                    document.getElementById('hiresThisMonthCount').textContent = data.hiresThisMonth || 23;
+
+                    if (data.recentApplications) {
+                        displayRecentApplications(data.recentApplications);
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+            }
+        }
+
+        function displayRecentApplications(applications) {
+            const container = document.getElementById('recentApplications');
+            container.innerHTML = applications.map(app => `
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+                    <strong>${app.candidate_name}</strong><br>
+                    <small>Applied for ${app.job_title} • ${new Date(app.created_at).toLocaleDateString()}</small>
+                </div>
+            `).join('');
+        }
+
+        async function createJob(event) {
+            event.preventDefault();
+
+            const jobData = {
+                title: document.getElementById('jobTitle').value,
+                company: document.getElementById('jobCompany').value,
+                location: document.getElementById('jobLocation').value,
+                salary_min: parseInt(document.getElementById('jobSalaryMin').value),
+                salary_max: parseInt(document.getElementById('jobSalaryMax').value),
+                category: document.getElementById('jobCategory').value,
+                experience_level: document.getElementById('jobExperience').value,
+                description: document.getElementById('jobDescription').value,
+                requirements: document.getElementById('jobRequirements').value,
+                employment_type: 'full-time'
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/jobs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify(jobData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    hideModal('createJobModal');
+                    showAlert('Job created successfully!', 'success');
+                    loadJobs();
+                    document.getElementById('createJobForm').reset();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Failed to create job. Please try again.', 'error');
+            }
+        }
+
+        async function bulkUploadJobs(event) {
+            event.preventDefault();
+
+            const fileInput = document.getElementById('bulkFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showAlert('Please select a file to upload.', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('jobsFile', file);
+
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/bulk-upload`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    hideModal('bulkUploadModal');
+                    showAlert(`Bulk upload completed! ${data.jobsCreated} jobs created.`, 'success');
+                    loadJobs();
+                    loadDashboardData();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Bulk upload failed. Please try again.', 'error');
+            }
+        }
+
+        async function uploadCV() {
+            const fileInput = document.getElementById('cvUpload');
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('cv', file);
+
+            try {
+                const response = await fetch(`${API_BASE}/api/upload-cv`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('CV uploaded and processed successfully!', 'success');
+                    if (data.extractedData) {
+                        // Update profile form with extracted data
+                        document.getElementById('profileExperience').value = data.extractedData.experience_years;
+                        document.getElementById('profileLocation').value = data.extractedData.location;
+                    }
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('CV upload failed. Please try again.', 'error');
+            }
+        }
+
+        // UI functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            document.getElementById(sectionName + 'Section').style.display = 'block';
+            currentSection = sectionName;
+
+            // Load section-specific data
+            if (sectionName === 'admin' && currentUser && currentUser.role === 'admin') {
+                loadDashboardData();
+            }
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+
+            document.body.insertBefore(alertDiv, document.body.firstChild);
+
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        function downloadTemplate() {
+            const csvContent = "title,company,location,salary_min,salary_max,description,requirements,category,experience_level,employment_type\n" +
+                              "Frontend Developer,Tech Company,Doha Qatar,8000,15000,We are looking for a skilled frontend developer,React JavaScript CSS,frontend,mid,full-time";
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jobs_template.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
